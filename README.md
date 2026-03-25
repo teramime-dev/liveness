@@ -245,3 +245,55 @@ tail -f logs/stage3_fast.log
 - MediaPipe FaceMesh: 468 landmarks → 57 subset 사용
 - ST-GCN: Spatial Temporal Graph Convolutional Network
 - EBM: Energy-Based Model for anomaly detection
+
+---
+
+## Git 규칙
+
+### 브랜치 구조
+
+```
+main (프로덕션) ← 관리자만 머지
+ └── develop (개발) ← 모든 PR은 여기로
+      ├── feat/기능명
+      ├── fix/버그명
+      └── chore/작업명
+```
+
+### 규칙
+
+1. `main`, `develop`에 직접 push 금지
+2. `develop`에서 feature 브랜치 생성
+3. 작업 완료 → `develop`에 PR
+4. 1명 이상 리뷰 후 머지
+5. `develop` → `main`은 관리자만 머지
+
+### 브랜치 네이밍
+
+| 접두사 | 용도 | 예시 |
+|--------|------|------|
+| `feat/` | 새 기능 | `feat/login-api` |
+| `fix/` | 버그 수정 | `fix/auth-timeout` |
+| `chore/` | 기타 작업 | `chore/update-deps` |
+
+### 커밋 메시지
+
+```
+feat: 새 기능 추가
+fix: 버그 수정
+refactor: 코드 리팩터링
+docs: 문서 수정
+test: 테스트 추가
+chore: 기타 작업
+```
+
+### 작업 흐름
+
+```bash
+git checkout develop
+git pull
+git checkout -b feat/기능명
+# 작업 + 커밋
+git push -u origin feat/기능명
+# GitHub에서 develop으로 PR 생성 → 리뷰 → 머지
+```
