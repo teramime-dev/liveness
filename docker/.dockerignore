@@ -1,0 +1,40 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.eggs
+dist
+build
+*.egg
+
+# Virtual environments
+venv
+.venv
+env
+.env
+
+# IDE
+.idea
+.vscode
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Test files
+test_*.mp4
+test_*.avi
+*.test
+
+# Documentation
+README.md
+docs/
+
+# Setup script (not needed in container)
+setup.sh

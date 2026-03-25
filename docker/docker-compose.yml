@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  liveness-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: liveness-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/model_stage3.onnx
+      - MEDIAPIPE_MODEL=/app/models/face_landmarker.task
+      - MAX_FRAMES=90
+      - PORT=8000
+      - LOG_LEVEL=info
+    volumes:
+      # 개발 시 모델 파일 마운트 (선택사항)
+      # - ./models:/app/models:ro
+      - liveness-logs:/app/logs
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  liveness-logs:

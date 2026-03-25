@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pt
+*.onnx
+*.npy
+checkpoints/
+logs/
+finetune_data/
+_unused/
+_archive/

@@ -1,0 +1,53 @@
+# Stage 2: Prior-guided Langevin Training Configuration
+
+# Data
+data_dir: /home/work/ai-hub-lipreading/aihub_landmarks_preprocess
+max_seq_len: 90
+batch_size: 256
+num_workers: 16
+
+# Model
+hidden_channels: 128
+num_blocks: 8
+temporal_kernel: 5
+dropout: 0.1
+
+# Load from warmup
+warmup_ckpt: /home/work/liveness_detection_4.0/checkpoints/warmup_best.pt
+
+# Training
+epochs: 100
+lr: 0.0005
+weight_decay: 0.0001
+use_hinge: false  # Use contrastive divergence style loss
+margin: 1.0
+reg_weight: 0.01
+
+# Langevin dynamics
+langevin_steps: 20
+langevin_step_size: 0.01
+langevin_noise: 0.005
+prior_weight: 1.0
+
+# Prior weights (E_local)
+lambda_lip_outer: 1.0
+lambda_lip_inner: 1.0
+lambda_lip_outer_inner: 0.6
+lambda_lip_corner: 0.6
+lambda_chin: 0.2
+lambda_chin_lip: 0.05
+lambda_align: 0.3
+
+# Replay buffer
+use_replay_buffer: true
+replay_buffer_size: 50000
+replay_ratio: 0.5
+
+# Saving
+save_dir: /home/work/liveness_detection_4.0/checkpoints
+log_dir: /home/work/liveness_detection_4.0/logs
+save_every: 10
+val_every: 5
+
+# Device
+device: cuda

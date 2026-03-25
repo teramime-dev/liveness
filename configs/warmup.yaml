@@ -1,0 +1,34 @@
+# Stage 1: Warm-up Training Configuration
+
+# Data
+data_dir: /home/work/ai-hub-lipreading/aihub_landmarks_preprocess
+max_seq_len: 90
+batch_size: 256
+num_workers: 16
+
+# Model
+hidden_channels: 128
+num_blocks: 8
+temporal_kernel: 5
+dropout: 0.1
+
+# Training
+epochs: 50
+lr: 0.001
+weight_decay: 0.0001
+margin: 1.0
+
+# Augmentation
+phase_jitter_min: 1
+phase_jitter_max: 2
+time_warp_min: 0.95
+time_warp_max: 1.05
+
+# Saving
+save_dir: /home/work/liveness_detection_4.0/checkpoints
+log_dir: /home/work/liveness_detection_4.0/logs
+save_every: 10
+val_every: 5
+
+# Device
+device: cuda
